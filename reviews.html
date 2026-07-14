@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Customer Reviews</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+<nav>
+<h1>🍽️ Foodie's Restaurant</h1>
+
+<ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="menu.html">Menu</a></li>
+<li><a href="contact.html">Contact</a></li>
+</ul>
+
+</nav>
+</header>
+
+<section class="reviews-section">
+
+<h2>⭐ Customer Reviews</h2>
+
+<div class="rating-summary">
+
+<h3>
+Average Rating:
+<span id="averageRating">0</span> ⭐
+</h3>
+
+<p>
+Total Reviews:
+<span id="reviewCount">0</span>
+</p>
+
+</div>
+
+<form id="reviewForm">
+
+<input
+type="text"
+id="customerName"
+placeholder="Your Name"
+required>
+
+<select id="rating">
+
+<option value="5">⭐⭐⭐⭐⭐</option>
+<option value="4">⭐⭐⭐⭐</option>
+<option value="3">⭐⭐⭐</option>
+<option value="2">⭐⭐</option>
+<option value="1">⭐</option>
+
+</select>
+
+<textarea
+id="reviewText"
+placeholder="Write your review..."
+required></textarea>
+
+<button type="submit">
+Submit Review
+</button>
+
+</form>
+
+<div id="reviewsContainer"></div>
+
+</section>
+
+<script>
+
+let reviews =
+JSON.parse(localStorage.getItem("reviews"))
+|| [];
+
+const container =
+document.getElementById("reviewsContainer");
+
+function displayReviews(){
+
+container.innerHTML="";
+
+let totalRating = 0;
+
+reviews.forEach(review=>{
+
+totalRating +=
+parseInt(review.rating);
+
+container.innerHTML +=
+
+`
+<div class="review-card">
+
+<h3>${review.name}</h3>
+
+<p>${"⭐".repeat(review.rating)}</p>
+
+<p>${review.text}</p>
+
+</div>
+`;
+
+});
+
+document
+.getElementById("reviewCount")
+.innerText =
+reviews.length;
+
+document
+.getElementById("averageRating")
+.innerText =
+
+reviews.length
+?
+(totalRating/reviews.length)
+.toFixed(1)
+:
+0;
+
+}
+
+document
+.getElementById("reviewForm")
+.addEventListener("submit",(e)=>{
+
+e.preventDefault();
+
+const review = {
+
+name:
+document.getElementById("customerName").value,
+
+rating:
+document.getElementById("rating").value,
+
+text:
+document.getElementById("reviewText").value
+
+};
+
+reviews.push(review);
+
+localStorage.setItem(
+"reviews",
+JSON.stringify(reviews)
+);
+
+document
+.getElementById("reviewForm")
+.reset();
+
+displayReviews();
+
+});
+
+displayReviews();
+
+</script>
+
+</body>
+</html>

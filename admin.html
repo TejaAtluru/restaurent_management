@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+<nav>
+<h1>👨‍💼 Admin Dashboard</h1>
+
+<ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="menu.html">Menu</a></li>
+<li><a href="reviews.html">Reviews</a></li>
+<li><a href="profile.html">Profile</a></li>
+</ul>
+
+</nav>
+</header>
+
+<section class="admin-section">
+
+<h2>📊 Restaurant Statistics</h2>
+
+<div class="dashboard">
+
+<div class="dashboard-card">
+<h3>Total Orders</h3>
+<p id="ordersCount">150</p>
+</div>
+
+<div class="dashboard-card">
+<h3>Total Revenue</h3>
+<p>₹50,000</p>
+</div>
+
+<div class="dashboard-card">
+<h3>Total Customers</h3>
+<p>85</p>
+</div>
+
+<div class="dashboard-card">
+<h3>Total Reviews</h3>
+<p id="reviewCount">0</p>
+</div>
+
+</div>
+
+<h2>🍔 Add Food Item</h2>
+
+<form id="foodForm">
+
+<input
+type="text"
+id="foodName"
+placeholder="Food Name"
+required>
+
+<input
+type="number"
+id="foodPrice"
+placeholder="Price"
+required>
+
+<button type="submit">
+Add Food
+</button>
+
+</form>
+
+<h2>📋 Food Items</h2>
+
+<div id="foodList"></div>
+
+</section>
+
+<script>
+
+let foods =
+JSON.parse(localStorage.getItem("adminFoods"))
+|| [];
+
+const foodList =
+document.getElementById("foodList");
+
+const reviews =
+JSON.parse(localStorage.getItem("reviews"))
+|| [];
+
+document.getElementById("reviewCount")
+.innerText = reviews.length;
+
+function displayFoods(){
+
+foodList.innerHTML="";
+
+foods.forEach((food,index)=>{
+
+foodList.innerHTML +=
+
+`
+<div class="food-item">
+
+<h3>${food.name}</h3>
+
+<p>₹${food.price}</p>
+
+<button onclick="deleteFood(${index})">
+Delete
+</button>
+
+</div>
+`;
+
+});
+
+}
+
+document
+.getElementById("foodForm")
+.addEventListener("submit",(e)=>{
+
+e.preventDefault();
+
+const food = {
+
+name:
+document.getElementById("foodName").value,
+
+price:
+document.getElementById("foodPrice").value
+
+};
+
+foods.push(food);
+
+localStorage.setItem(
+"adminFoods",
+JSON.stringify(foods)
+);
+
+displayFoods();
+
+document
+.getElementById("foodForm")
+.reset();
+
+});
+
+function deleteFood(index){
+
+foods.splice(index,1);
+
+localStorage.setItem(
+"adminFoods",
+JSON.stringify(foods)
+);
+
+displayFoods();
+
+}
+
+displayFoods();
+
+</script>
+
+</body>
+</html>

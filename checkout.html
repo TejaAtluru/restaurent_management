@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+<nav>
+<h1>🍽️ Foodie's Restaurant</h1>
+
+<ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="menu.html">Menu</a></li>
+<li><a href="cart.html">Cart</a></li>
+</ul>
+
+</nav>
+</header>
+
+<section class="checkout-section">
+
+<h2>💳 Checkout</h2>
+
+<form id="checkoutForm">
+
+<input
+type="text"
+id="name"
+placeholder="Full Name"
+required>
+
+<input
+type="tel"
+id="phone"
+placeholder="Mobile Number"
+required>
+
+<textarea
+id="address"
+placeholder="Delivery Address"
+required></textarea>
+
+<select id="payment">
+
+<option>Cash On Delivery</option>
+<option>UPI</option>
+<option>Credit Card</option>
+<option>Debit Card</option>
+
+</select>
+
+<button type="submit">
+Place Order
+</button>
+
+</form>
+
+<div id="successMessage"></div>
+
+</section>
+
+<script>
+
+document
+.getElementById("checkoutForm")
+.addEventListener("submit",function(e){
+
+e.preventDefault();
+
+const orderId =
+"FOOD" +
+Math.floor(Math.random()*100000);
+
+localStorage.setItem(
+"orderId",
+orderId
+);
+
+document
+.getElementById("successMessage")
+.innerHTML=
+
+`
+<div class="success-box">
+
+<h2>🎉 Order Placed Successfully!</h2>
+
+<h3>Order ID: ${orderId}</h3>
+
+<p>
+Your food is being prepared.
+</p>
+
+<a href="tracking.html"
+class="btn">
+Track Order
+</a>
+
+</div>
+`;
+
+localStorage.removeItem("cart");
+
+});
+
+</script>
+
+</body>
+</html>

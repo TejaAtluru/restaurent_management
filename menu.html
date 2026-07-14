@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Restaurant Menu</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+<nav>
+<h1>🍽️ Foodie's Restaurant</h1>
+
+<ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="cart.html">Cart 🛒</a></li>
+<li><a href="wishlist.html">Wishlist ❤️</a></li>
+</ul>
+
+</nav>
+</header>
+
+<section class="catalog">
+
+<h2>Our Menu</h2>
+
+<input type="text" id="search"
+placeholder="Search Food...">
+
+<select id="filter">
+<option value="all">All Foods</option>
+<option value="pizza">Pizza</option>
+<option value="burger">Burger</option>
+<option value="biryani">Biryani</option>
+<option value="dessert">Dessert</option>
+</select>
+
+<div id="foodContainer" class="cards"></div>
+
+</section>
+
+<script src="menu.js"></script>
+
+</body>
+</html>

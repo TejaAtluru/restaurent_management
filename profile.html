@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>User Profile</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+<nav>
+<h1>🍽️ Foodie's Restaurant</h1>
+
+<ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="menu.html">Menu</a></li>
+<li><a href="cart.html">Cart</a></li>
+<li><a href="contact.html">Contact</a></li>
+</ul>
+
+</nav>
+</header>
+
+<section class="profile-section">
+
+<div class="profile-card">
+
+<img
+src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png"
+alt="Profile">
+
+<h2 id="userName">Guest User</h2>
+
+<p id="userEmail">
+guest@email.com
+</p>
+
+<button onclick="logout()">
+Logout
+</button>
+
+</div>
+
+<div class="history-section">
+
+<h2>🛒 Recent Orders</h2>
+
+<div id="orderHistory">
+No Orders Yet
+</div>
+
+<h2>🍽️ Reservations</h2>
+
+<div id="reservationHistory">
+No Reservations Yet
+</div>
+
+</div>
+
+</section>
+
+<script>
+
+const user =
+JSON.parse(localStorage.getItem("user"));
+
+if(user){
+
+document.getElementById("userName")
+.innerText = user.name;
+
+document.getElementById("userEmail")
+.innerText = user.email;
+
+}
+
+const orderId =
+localStorage.getItem("orderId");
+
+if(orderId){
+
+document.getElementById("orderHistory")
+.innerHTML =
+`
+<div class="history-card">
+Order ID: ${orderId}
+</div>
+`;
+
+}
+
+function logout(){
+
+localStorage.removeItem("user");
+
+alert("Logged Out Successfully");
+
+window.location.href =
+"login.html";
+
+}
+
+</script>
+
+</body>
+</html>

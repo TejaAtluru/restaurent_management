@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shopping Cart</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+<nav>
+<h1>🍽️ Foodie's Restaurant</h1>
+
+<ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="menu.html">Menu</a></li>
+<li><a href="wishlist.html">Wishlist ❤️</a></li>
+</ul>
+
+</nav>
+</header>
+
+<section class="cart-section">
+
+<h2>🛒 Your Cart</h2>
+
+<div id="cartItems"></div>
+
+<div class="coupon-box">
+
+<input
+type="text"
+id="coupon"
+placeholder="Enter Coupon Code">
+
+<button onclick="applyCoupon()">
+Apply Coupon
+</button>
+
+</div>
+
+<h3 id="subtotal">Subtotal: ₹0</h3>
+<h3 id="discount">Discount: ₹0</h3>
+<h2 id="total">Total: ₹0</h2>
+
+<a href="checkout.html" class="btn">
+Proceed To Checkout
+</a>
+
+</section>
+
+<script>
+
+let cart =
+JSON.parse(localStorage.getItem("cart")) || [];
+
+let discount = 0;
+
+const cartItems =
+document.getElementById("cartItems");
+
+function displayCart(){
+
+cartItems.innerHTML="";
+
+let total=0;
+
+if(cart.length===0){
+
+cartItems.innerHTML=
+"<h3>Your Cart Is Empty</h3>";
+
+return;
+}
+
+cart.forEach((item,index)=>{
+
+total += item.price;
+
+cartItems.innerHTML +=
+
+`
+<div class="cart-card">
+
+<img src="${item.image}">
+
+<h3>${item.name}</h3>
+
+<p>₹${item.price}</p>
+
+<button onclick="removeItem(${index})">
+Remove
+</button>
+
+</div>
+`;
+
+});
+
+updateTotals(total);
+
+}
+
+function removeItem(index){
+
+cart.splice(index,1);
+
+localStorage.setItem(
+"cart",
+JSON.stringify(cart)
+);
+
+displayCart();
+
+}
+
+function applyCoupon(){
+
+let total =
+cart.reduce(
+(sum,item)=>sum+item.price,
+0
+);
+
+const code =
+document
+.getElementById("coupon")
+.value
+.toUpperCase();
+
+if(code==="WELCOME10"){
+
+discount = total*0.10;
+
+}
+else if(code==="FOOD20"){
+
+discount = total*0.20;
+
+}
+else{
+
+discount = 0;
+
+alert("Invalid Coupon");
+
+}
+
+updateTotals(total);
+
+}
+
+function updateTotals(total){
+
+document
+.getElementById("subtotal")
+.innerHTML=
+"Subtotal: ₹"+total;
+
+document
+.getElementById("discount")
+.innerHTML=
+"Discount: ₹"+discount;
+
+document
+.getElementById("total")
+.innerHTML=
+"Total: ₹"+(total-discount);
+
+}
+
+displayCart();
+
+</script>
+
+</body>
+</html>

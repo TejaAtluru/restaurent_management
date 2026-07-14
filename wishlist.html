@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wishlist</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+<nav>
+<h1>🍽️ Foodie's Restaurant</h1>
+
+<ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="menu.html">Menu</a></li>
+<li><a href="cart.html">Cart 🛒</a></li>
+</ul>
+
+</nav>
+</header>
+
+<section class="wishlist-section">
+
+<h2>❤️ My Wishlist</h2>
+
+<div id="wishlistItems"></div>
+
+</section>
+
+<script>
+
+let wishlist =
+JSON.parse(localStorage.getItem("wishlist"))
+|| [];
+
+const container =
+document.getElementById("wishlistItems");
+
+function displayWishlist(){
+
+container.innerHTML="";
+
+if(wishlist.length===0){
+
+container.innerHTML=
+"<h3>No items in wishlist</h3>";
+
+return;
+}
+
+wishlist.forEach((item,index)=>{
+
+container.innerHTML += `
+
+<div class="wish-card">
+
+<img src="${item.image}" alt="">
+
+<h3>${item.name}</h3>
+
+<p>₹${item.price}</p>
+
+<button onclick="moveToCart(${index})">
+Add To Cart
+</button>
+
+<button onclick="removeWish(${index})">
+Remove
+</button>
+
+</div>
+
+`;
+
+});
+
+}
+
+function moveToCart(index){
+
+let cart =
+JSON.parse(localStorage.getItem("cart"))
+|| [];
+
+cart.push(wishlist[index]);
+
+localStorage.setItem(
+"cart",
+JSON.stringify(cart)
+);
+
+alert("Added To Cart");
+
+}
+
+function removeWish(index){
+
+wishlist.splice(index,1);
+
+localStorage.setItem(
+"wishlist",
+JSON.stringify(wishlist)
+);
+
+displayWishlist();
+
+}
+
+displayWishlist();
+
+</script>
+
+</body>
+</html>
